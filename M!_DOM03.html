@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai aur code</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    <div class="parent">
+        <!-- this is a comment -->
+        <div class="day">Monday</div>
+        <div class="day">Tuesday</div>
+        <div class="day">Wednesday</div>
+        <div class="day">Thursday</div>
+    </div>
+</body>
+<script>
+    
+    const parent= document.querySelector('.parent')
+    console.log(parent) //parent node
+
+    for(let i=0;i<parent.children.length;i++){
+        console.log(parent.children[i].innerHTML)
+    } // this loop will print all the children of the parent node
+
+    console.log(parent.firstElementChild) // will give first child of the first
+    console.log(parent.lastElementChild) //will give last child of the parent 
+
+    const child=document.querySelector('.day')
+
+    console.log(child.parentElement) // move from child to parent
+    console.log(child.nextElementSibling) //move to next sibling node
+    
+    console.log(parent.childNodes) //Returns all child nodes of the parent element, including text nodes and comments, in a NodeList.
+
+
+
+</script>
+</html>
