@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>DOM learning</title>
+    <style>
+        .bg-black{
+            background-color: #212121;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <div >
+        <h1  id="title" class="heading">DOM learning on Chai aur code <span style="display: none;">test text</span></h1>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <input type="password" name="" id="">
+
+        <ul>
+            <li class="list-item">one</li>
+            <li class="list-item">two</li>
+            <li class="list-item">three</li>
+            <li class="list-item">four</li>
+        </ul>
+    </div>
+</body>
+
+<script>
+    console.log(document.getElementById('title')) //will give element by id
+
+    console.log(document.getElementById('title').className) // will give the class name of that element whose id is given
+
+    console.log(document.getElementById('title').getAttribute('id')) //will give you the id of that document
+    document.getElementById('title').setAttribute('class','Pushkar') //will set the attribute and it will overwrite
+    console.log(document.getElementById('title').getAttribute('class')) //will give you the class of that document
+
+    const heading=document.getElementById('title')
+    heading.style.backgroundColor='green' //will change the background of that text to green
+    heading.style.color='orange' // will change the color of that text/content
+
+    console.log(heading.textContent)// it will show you the text of that element which is on display as well as if any text is hidden then also it will show you that text
+    console.log(heading.innerText) // it will show you the text of that element which is on display
+    console.log(heading.innerHTML)// it will show you the inner html content
+
+    console.log(document.getElementsByClassName('heading'))// it will show you the element of that class and output is in HTML collection
+
+
+    console.log(document.querySelector('h2')) //it will give you the first h2 place holder 
+    console.log(document.querySelector('#title')) // it will find the element by its title
+    console.log(document.querySelector('.heading'))// it will find the element by its class name
+
+
+    const x=document.querySelector('ul')
+    const change=x.querySelector('li').style.color='red' //change color of first element in list
+
+// **************nodelist********************************
+    const lilist=document.querySelectorAll('li')
+    console.log(lilist) //will return the nodelist 
+    lilist[2].style.color='blue'
+
+    lilist.forEach((l)=>{
+        l.style.backgroundColor='green'
+    })
+
+
+//*********************html collections********************************
+    const lilistc=document.getElementsByClassName('list-item')
+    console.log(lilistc) // it will return html collection
+
+    const myarr=Array.from(lilistc) //convert htmlcollection to array
+
+    console.log(myarr)
+
+</script>
+
+</html>
