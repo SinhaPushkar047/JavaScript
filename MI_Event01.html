@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html Events </title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing image</h2>
+    <div >
+        <ul id="images">
+            <li><img width="200px" id="Natasha" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH3nTLBA9IOLhszF05JoXGkwK78bhxRmS4XV2sO18P5eB6is7yzDNIuOke&s=10" alt=""></li>
+            <li><img width="200px" id="Emma_Watson" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoYZvJsIiIhi_zjvZ0WYMRIBiocgvw1GzjJ6S5jLVmA5WqeMUy3EQaXq3L&s=10" alt="" ></li>
+            <li><img width="200px" id="Emma_Stone" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMjhu6PzKIWqPEYIpU0pqg4oeS8n9XVcQPQ3OjUU3Oog&s=10" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+   </div>
+</body>
+<script>
+    const idoc=document.querySelector('#images')
+    const xx=idoc.addEventListener('click',function(e){
+        console.log('Image Clicked')
+    })
+    const doc=document.querySelector('#Natasha')
+    const x=doc.addEventListener('click',function(e){
+        console.log('Natasha')
+        e.stopPropagation()
+    },false)
+    
+    const gdoc=document.querySelector('#google')
+    const gx=gdoc.addEventListener('click',(e)=>{
+        e.preventDefault()
+    })
+
+    const rdoc=document.querySelector('#images')
+    const rx=rdoc.addEventListener('click',(e)=>{
+        const g=e.target.tagName
+        if(g==='IMG'){
+            const removeIt=e.target.parentNode
+            removeIt.remove()
+        }
+    })
+
+</script>
+</html>
